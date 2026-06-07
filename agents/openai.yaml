@@ -1,0 +1,4 @@
+interface:
+  display_name: "CodexFlow"
+  short_description: "Project memory workflow for safer coding"
+  default_prompt: "Use codexflow to inspect this project, choose the right task mode, read only needed memory files, make the smallest safe change, verify it, and update project memory."
