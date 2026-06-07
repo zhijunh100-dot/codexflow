@@ -50,15 +50,15 @@ CodexFlow is useful for:
 
 ## Install
 
-Clone or download this repository, then copy the `codexflow` skill folder into your Codex skills directory.
+Clone or download this repository. This repository itself is the `codexflow` skill folder.
 
 On Windows:
 
 ```powershell
-Copy-Item -Recurse .\codexflow C:\Users\<your-user>\.codex\skills\codexflow
+git clone https://github.com/<owner>/codexflow.git C:\Users\<your-user>\.codex\skills\codexflow
 ```
 
-If you clone this repository directly as the skill folder, copy the repository contents into:
+Or download the ZIP, extract it, and copy the extracted repository folder to:
 
 ```text
 C:\Users\<your-user>\.codex\skills\codexflow
