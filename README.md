@@ -1,64 +1,60 @@
 # CodexFlow
 
-CodexFlow is a Codex Skill for safer, more consistent software project work.
+**CodexFlow is a workflow skill that helps Codex take over real projects safely.**
 
-It helps Codex take over a local project like a careful development assistant: confirm the real project root, read only the memory files that matter, classify task risk, make the smallest useful change, verify real behavior, and update project memory after the work is done.
+Codex is powerful, but in real codebases it can read too much, edit too fast, and lose track of context. CodexFlow gives Codex a structured operating flow:
 
-## Why
+```text
+Inspect -> Select Files -> Plan -> Edit -> Verify -> Report -> Handoff
+```
 
-AI coding sessions often fail for practical reasons:
+It is designed for developers who want Codex to work more like a careful engineering assistant instead of a random code generator.
 
-- The assistant starts from the wrong folder.
-- It rereads too much context or misses the important files.
-- It changes code before understanding project rules.
-- It fixes one issue while breaking another flow.
-- It finishes without recording what changed or how it was verified.
+## Why CodexFlow?
 
-CodexFlow turns those habits into an explicit workflow.
+When using Codex on real projects, common problems include:
+
+- Codex scans too many files without explaining why.
+- Codex starts editing before understanding the project.
+- Codex touches risky files without warning.
+- Codex forgets previous decisions, progress, or source-of-truth notes.
+- Codex reports success before verification.
+
+CodexFlow adds a safer workflow: inspect first, read selectively, plan before editing, track risks, verify results, and produce clear handoff notes.
 
 ## What It Does
 
-- Confirms the project root, stack markers, git state, and available memory files.
-- Uses task modes: `Assess`, `Init`, `Light`, `Standard`, `Deep`, `Recover`, and `Import`.
-- Keeps "look first, do not write" requests read-only.
-- Reads project memory selectively instead of loading every file.
-- Supports root-level memory files:
-  - `AGENTS.md`
-  - `MEMORY_INDEX.md`
-  - `NEXT_TASKS.md`
-  - `PROJECT_CONTEXT.md`
-  - `PROGRESS.md`
-  - `DECISIONS.md`
-  - `VERIFICATION.md`
-- Creates checkpoints before high-risk work.
-- Encourages concrete verification: tests, API probes, browser checks, database counts, or live system checks.
-- Updates project memory with conclusions instead of long logs.
+- Project takeover checklist
+- Selective file reading strategy
+- Risk-based task modes
+- Pre-edit planning and risk notes
+- Verification before completion
+- Progress tracking and handoff notes
+- Scripts for project inspection, memory initialization, progress logging, and checkpoints
 
-## Good Fit
+## When To Use It
 
-CodexFlow is useful for:
+Use CodexFlow when you want Codex to:
 
-- Local web apps
-- FastAPI backends
-- React/Vite frontends
-- WeChat mini programs
-- MySQL-backed business systems
-- Internal tools
-- Data import workflows
-- Recovery of last-known-good behavior
-- Projects that need persistent AI-readable memory
+- Take over an existing project
+- Inspect a codebase before editing
+- Fix bugs without touching unrelated files
+- Make controlled changes in a large repository
+- Work across multiple sessions without losing project context
+- Review risk before changing database, auth, deployment, or API contracts
+- Import data into a real system with preview and verification
 
-## Install
+## Installation
 
-Clone or download this repository. This repository itself is the `codexflow` skill folder.
+Clone this repository directly into your Codex skills directory.
 
 On Windows:
 
 ```powershell
-git clone https://github.com/<owner>/codexflow.git C:\Users\<your-user>\.codex\skills\codexflow
+git clone https://github.com/zhijunh100-dot/codexflow.git C:\Users\<your-user>\.codex\skills\codexflow
 ```
 
-Or download the ZIP, extract it, and copy the extracted repository folder to:
+Or download the ZIP from GitHub, extract it, and copy the extracted folder to:
 
 ```text
 C:\Users\<your-user>\.codex\skills\codexflow
@@ -66,27 +62,110 @@ C:\Users\<your-user>\.codex\skills\codexflow
 
 Restart Codex after installing so the skill list refreshes.
 
-## Folder Structure
+## How To Use
+
+Mention CodexFlow when you want a safer project workflow:
 
 ```text
-codexflow/
-  SKILL.md
-  agents/
-    openai.yaml
-  scripts/
-    inspect_project.py
-    init_project_memory.py
-    append_progress.py
-    make_checkpoint.py
-  templates/
-    AGENTS.template.md
-    MEMORY_INDEX.template.md
-    NEXT_TASKS.template.md
-    PROJECT_CONTEXT.template.md
-    PROGRESS.template.md
-    DECISIONS.template.md
-    VERIFICATION.template.md
+Use CodexFlow to inspect this project first. Do not edit files yet.
 ```
+
+For coding tasks, CodexFlow makes Codex choose the lightest safe mode:
+
+- `Assess`: read-only feasibility and inspection
+- `Init`: create project memory files
+- `Light`: small isolated fixes
+- `Standard`: normal bug fixes and feature work
+- `Deep`: database, auth, deployment, API contracts, or multi-module changes
+- `Recover`: restore previous good behavior from evidence
+- `Import`: import data into a real system with checks
+
+## Example Prompts
+
+### Project takeover
+
+```text
+Use CodexFlow to inspect this project first. Do not edit files yet. Identify the structure, key modules, risks, and recommended next steps.
+```
+
+### Safe bug fix
+
+```text
+Use CodexFlow. Read only the files needed to understand this bug. Before editing, explain the likely cause, affected files, risk level, and verification plan.
+```
+
+### Controlled feature development
+
+```text
+Use CodexFlow to plan this feature. First inspect the relevant files, then propose an implementation plan. Wait for approval before editing.
+```
+
+### Progress handoff
+
+```text
+Use CodexFlow to summarize what has been completed, what remains, which files changed, and what risks still exist.
+```
+
+More prompts are available in [docs/example-prompts.md](docs/example-prompts.md).
+
+## Before vs After
+
+Without CodexFlow:
+
+- Codex may scan too much.
+- Codex may edit too early.
+- Codex may forget project context.
+- Codex may skip verification.
+- Codex may leave no useful handoff notes.
+
+With CodexFlow:
+
+- Codex inspects first.
+- Codex reads selectively.
+- Codex plans before editing.
+- Codex tracks risk.
+- Codex verifies results.
+- Codex records concise progress.
+
+## Workflow
+
+```text
+User Request
+     |
+     v
+Inspect Project
+     |
+     v
+Select Necessary Files
+     |
+     v
+Plan and Classify Risk
+     |
+     v
+Controlled Editing
+     |
+     v
+Verification
+     |
+     v
+Progress Report and Handoff
+```
+
+See [docs/workflow.md](docs/workflow.md) for details.
+
+## Project Memory Model
+
+CodexFlow uses a small set of root-level project memory files:
+
+- `AGENTS.md`: project rules and hard constraints
+- `MEMORY_INDEX.md`: short map of source of truth, priorities, and memory files
+- `NEXT_TASKS.md`: current task queue
+- `PROJECT_CONTEXT.md`: architecture, stack, startup commands, API notes, database notes, deployment notes
+- `PROGRESS.md`: compact history of completed work and known fixes
+- `DECISIONS.md`: durable decisions about stack, database, APIs, deployment, or structure
+- `VERIFICATION.md`: real commands, URLs, and checks used to prove the project works
+
+The goal is not to create more documentation. The goal is to keep enough project memory for Codex to work accurately across sessions.
 
 ## Scripts
 
@@ -114,36 +193,35 @@ Create a checkpoint before high-risk work:
 python scripts/make_checkpoint.py --root <project> --title "Risky task"
 ```
 
-## Project Memory Model
+## Recommended For
 
-CodexFlow uses a small set of root-level project memory files:
+- Developers using Codex daily
+- AI-assisted coding workflows
+- Large or legacy codebases
+- Project takeover tasks
+- Safer agent-based development
+- Teams that need clearer AI handoff notes
 
-- `AGENTS.md`: project rules and hard constraints.
-- `MEMORY_INDEX.md`: short map of current source of truth, priorities, and memory files.
-- `NEXT_TASKS.md`: current task queue.
-- `PROJECT_CONTEXT.md`: architecture, stack, startup commands, API notes, database notes, deployment notes.
-- `PROGRESS.md`: compact history of completed work and known fixes.
-- `DECISIONS.md`: durable decisions about stack, database, APIs, deployment, or structure.
-- `VERIFICATION.md`: real commands, URLs, and checks used to prove the project works.
-
-The goal is not to create more documentation. The goal is to keep enough project memory for Codex to work accurately across sessions.
-
-## Task Modes
-
-- `Assess`: read-only feasibility and inspection.
-- `Init`: create project memory files.
-- `Light`: isolated copy, style, UI text, or small obvious fixes.
-- `Standard`: normal feature work, bug fixes, and integration tasks.
-- `Deep`: database, auth, permissions, deployment, core API contracts, performance, or multi-module work.
-- `Recover`: restore previous good behavior from evidence.
-- `Import`: import external data into the real system with preview, duplicate checks, and verification.
-
-## Repository Description
-
-Suggested GitHub description:
+## Folder Structure
 
 ```text
-A Codex Skill for safer project takeover, selective memory reading, risk-based coding, verification, and project progress tracking.
+codexflow/
+  SKILL.md
+  agents/
+    openai.yaml
+  scripts/
+    inspect_project.py
+    init_project_memory.py
+    append_progress.py
+    make_checkpoint.py
+  templates/
+    AGENTS.template.md
+    MEMORY_INDEX.template.md
+    NEXT_TASKS.template.md
+    PROJECT_CONTEXT.template.md
+    PROGRESS.template.md
+    DECISIONS.template.md
+    VERIFICATION.template.md
 ```
 
 ## License

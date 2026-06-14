@@ -3,19 +3,19 @@
 Short description:
 
 ```text
-Project memory workflow for safer coding.
+Safer project takeover workflow for Codex.
 ```
 
 GitHub repository description:
 
 ```text
-A Codex Skill for safer project takeover, selective memory reading, risk-based coding, verification, and project progress tracking.
+A Codex workflow skill for safer project takeover: inspect first, read only necessary files, plan changes, track risks, and verify results.
 ```
 
 Social description:
 
 ```text
-CodexFlow helps Codex work like a careful local development assistant: first understand the project, then choose the right task mode, make minimal changes, verify real behavior, and keep project memory up to date.
+CodexFlow helps Codex work like a careful engineering assistant: inspect the project first, read selectively, plan before editing, track risks, verify results, and leave clear handoff notes.
 ```
 
 Recommended topics:
@@ -24,8 +24,11 @@ Recommended topics:
 codex
 codex-skill
 ai-coding
+agent-workflow
 developer-tools
 project-memory
-workflow
-automation
+code-review
+workflow-automation
+ai-agent
+software-engineering
 ```

@@ -1,6 +1,6 @@
 ---
 name: codexflow
-description: Project takeover and coding workflow for local software projects. Use when Codex is asked to inspect, initialize, modify, debug, recover, import data into, or verify a code project, especially FastAPI backends, React/Vite frontends, WeChat mini programs, MySQL-backed systems, automation tools, or any repo that has AGENTS.md, MEMORY_INDEX.md, NEXT_TASKS.md, PROJECT_CONTEXT.md, PROGRESS.md, DECISIONS.md, or VERIFICATION.md. Guides Codex to confirm the real project root, read only needed project memory, choose a risk mode, make the smallest safe change, verify real behavior, and update project memory.
+description: Safer project takeover workflow for Codex. Use when Codex is asked to inspect, initialize, modify, debug, recover, import data into, or verify a real software project, especially when it should inspect first, read only necessary files, plan before editing, track risk, verify results, and leave clear project handoff notes. Applies to projects with AGENTS.md, MEMORY_INDEX.md, NEXT_TASKS.md, PROJECT_CONTEXT.md, PROGRESS.md, DECISIONS.md, or VERIFICATION.md.
 ---
 
 # CodexFlow
